@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sanjith Anime</title>
+<meta name="claude:search" content="Sanjith Anime is a dark-themed website for Tamil-dubbed anime episodes in 1080p. Visitors search the library, the owner uploads episodes, and downloads unlock with a ₹50 monthly subscription. Similar to a small anime streaming and download portal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0b0b12;--card:#161622;--line:#26263a;--txt:#ececf6;--mut:#9a9ab5;--acc:#ff4d6d;--acc2:#7c5cff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,11,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(11,11,18,.92);z-index:10}
+.logo{font-weight:800;font-size:22px;letter-spacing:.3px}
+.logo b{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.search{flex:1;min-width:180px}
+input[type=search],input[type=text],input[type=number]{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px;color:#fff;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+button.ghost{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+button:disabled{opacity:.5;cursor:default}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.hero{padding:24px 0 8px}
+.hero h1{margin:0 0 6px;font-size:28px}
+.hero p{margin:0;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-right:6px}
+.status{margin:14px 0;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800}
+.body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:16px}
+.body small{color:var(--mut)}
+.body button{margin-top:auto}
+.empty{color:var(--mut);text-align:center;padding:50px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:400px;width:100%}
+.box h2{margin:0 0 8px}
+.box label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.row{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
+.price{font-size:32px;font-weight:800;margin:6px 0}
+.msg{font-size:13px;color:#ffb4c0;margin-top:8px;min-height:18px}
+input[type=file]{width:100%;color:var(--mut);font-size:13px}
+.thumb{height:210px;overflow:hidden}
+.thumb img,.thumb .ph{width:100%;height:100%;object-fit:cover}
+.ph{display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800}
+.strip{display:flex;gap:12px;overflow-x:auto;margin-top:14px}
+.poster{flex:0 0 140px}
+.poster img,.poster .ph{width:140px;height:200px;object-fit:cover;border-radius:12px;display:flex}
+.poster span{display:block;font-size:13px;margin-top:4px}
+.btns{display:flex;gap:8px;margin-top:auto}
+.btns button{flex:1;padding:10px 8px}
+#vidM .box{max-width:900px}
+#vid{width:100%;max-height:70vh;border-radius:10px;background:#000}
+.tools{display:flex;gap:12px;align-items:center;margin-top:6px}
+.selmode .btns{display:none}
+.selmode main{padding-bottom:100px}
+.card.sel{cursor:pointer}
+.card.on{outline:2px solid var(--acc)}
+.ck{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:8px;background:rgba(0,0,0,.6);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.card.on .ck{background:var(--acc)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(22,22,34,.97);border-top:1px solid var(--line);z-index:8}
+.bar.on{display:flex}
+.btnlike{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--acc),var(--acc2));margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <button class="ghost" id="backBtn" style="padding:8px 12px">← Back</button><button class="ghost" id="homeBtn" style="padding:8px 12px">🏠 Home</button>
+  <div class="logo" id="logo" style="cursor:pointer">Sanjith <b>Anime</b></div>
+  <div class="search"><input type="search" id="q" placeholder="Search anime or episode…" autocomplete="off"></div>
+  <button class="ghost" id="upBtn">⬆ Upload</button>
+</header>
+<main>
+  <div class="hero">
+    <h1>Tamil anime, ready to download</h1>
+    <p><span class="pill">Tamil</span><span class="pill">1080p</span><span class="pill">Download for ₹50 / month</span></p>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="status" id="owner" style="display:none;flex-direction:column;align-items:stretch"></div>
+  <div class="tools"><button class="ghost" id="selBtn">☑ Select</button><span id="count" style="color:var(--mut);font-size:14px"></span></div>
+  <div class="strip" id="strip"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="modal" id="payM"><div class="box">
+  <h2>Unlock downloads</h2>
+  <div class="price">₹50 <span style="font-size:14px;color:var(--mut);font-weight:400">/ 1 month</span></div>
+  <p style="color:var(--mut);margin:0">Download every Tamil 1080p episode for 30 days.</p>
+  <a class="btnlike" id="upiLink" target="_blank" rel="noopener" href="upi://pay?pa=sanjaysanjith070@okaxis&pn=Sanjith%20Anime&am=50.00&cu=INR&tn=Sanjith%20Anime%20subscription">Pay ₹50 with UPI</a>
+  <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Or pay ₹50 to UPI ID <b style="color:var(--txt);user-select:all">sanjaysanjith070@okaxis</b></p>
+  <div style="text-align:center;margin-top:12px"><img alt="UPI QR code to pay ₹50 to Sanjith Anime" width="180" height="180" style="background:#fff;border-radius:12px;padding:6px;image-rendering:pixelated" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXgAAAF4AQAAAAB25t8LAAAC4klEQVR4nO2b62rsMAyEZ0re/5WnPzSSvYUeKKxz5I239JLkowy+yLqFwp8+X3/DD3/4wx/+188FgPFnWCICqhsUKGoiuunfnb8AjzwBgBLFGHkQIgTNRDf9u/MXgFj0AOMHBUBj3ft2zEE3/Z/FEwBi2HP4+T/1PI0XCIFg2h78nIDe+nflJYcBEkAJqEMg7H8RPfXvy4+hh/7xVWw3/bvzF4ARAovyEWAflHiZgH76d+cpoAadOQFCep/xxM9v0PM0/sKw9WHuMQKu8PxphCf+ej/P2cdxDGDXX94Y3gbn/F3FE5CtPCE6A+HhVwXAvEvP8/iw9xH6SpotDn0Ee6f01L8vn/6nFFtg8oXiMp7G9/E/385Tw/qzjl5NGSFGRo7H/1nBR/6TmXy291lpUAAYW+AGPU/jh/3B9Ft1IANx5ZvH/qzgNfmYBJX5N8gnApGboaX+j+Ape/4CJGf9MxguB6iv/j15Kn+E9c8MtLIG8IPqpv9DeIaFkRgeUOwDgqSDAXtJTfVvy+fSHynOsf6n1IQYBcl2+nfnp/xPWZ/pWQx6ztINep7Gu/8kxtf5zrL/Ofwuhd2h52n8WN5MnweZD0LGxPT1sT/L+Cz3Ig5e0lFXFIRJOjXUVf/OPL34HXZlDlRETES6ocf/fD9f/W90zr/KLjEhig0h8sS/K3ibdmW5161uc1o0yWP/F/AXKusZvZ6EqhIzFyejKtNO/2fwYrTeArb2st2J+y5BHvu/iicqz2n3kxTdiss8De7T8xx+6v8BkHV2VVxcjxwddNO/Oz8yCzXar+mfKgvEnHTTvzs/v/+Sb12wGq9E+WzIGmU3/R/BS5Jma5PvwuQ+qPaTnvo35lHejetevjXV3qfc3Kn/LuXd7s9xAIhSOKBn/S/hr9fLyDlk+2fmheoU7qd/dz7GfzIx1fxcyeh8F+nUfxfwL/1v4eNQ093M/mdhrJv+3fnZ/1/x/w9/+MMf/rfPNyyUunh4MZ5aAAAAAElFTkSuQmCC"><div style="font-size:13px;color:var(--mut);margin-top:4px">Scan with any UPI app (GPay, PhonePe, Paytm)</div></div>
+  <label>Your name</label><input type="text" id="pName" maxlength="40">
+  <label>UPI transaction ID (12 digits)</label><input type="text" id="pTxn" inputmode="numeric" maxlength="12">
+  <div class="msg" id="payMsg"></div>
+  <div class="row"><button class="ghost" id="payX">Close</button><button id="payGo">I've paid, submit</button></div>
+</div></div>
+
+<div class="modal" id="vidM"><div class="box">
+  <h2 id="vidT"></h2>
+  <video id="vid" controls playsinline preload="metadata"></video>
+  <div class="row"><button class="ghost" id="vidX">Close</button></div>
+</div></div>
+
+<div class="modal" id="upM"><div class="box">
+  <h2>Upload episode</h2>
+  <label>Anime name</label><input type="text" id="uName" placeholder="e.g. Naruto">
+  <label>Episode number</label><input type="number" id="uEp" min="1" placeholder="1">
+  <label>Video file (MP4, 1080p, Tamil)</label><input type="file" id="uFile" accept="video/mp4,.mp4">
+  <label>Poster image (optional, JPG or PNG)</label><input type="file" id="uPoster" accept="image/jpeg,image/png,image/webp">
+  <div class="msg" id="upMsg"></div>
+  <div class="row"><button class="ghost" id="upX">Cancel</button><button id="upGo">Upload</button></div>
+</div></div>
+
+<div class="bar" id="bar"><span id="barN"></span><span style="display:flex;gap:8px"><button class="ghost" id="allSel">Select all</button><button id="dlSel">⬇ Download selected</button></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var eps=[],db=null,assets=null,downloads=null,dbReady=false;
+var selMode=false,sel={};
+var mySub=0,uid=null,myReq=null,owner=false;
+var SUBKEY="sanjith_sub_until";
+function subUntil(){return mySub}
+function subscribed(){return owner||subUntil()>Date.now()}
+function palette(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return "linear-gradient(135deg,hsl("+h+",60%,30%),hsl("+((h+60)%360)+",60%,18%))"}
+function mb(n){return (n/1048576).toFixed(1)+" MB"}
+function renderStatus(){
+  var s=$("status");s.textContent="";
+  var t=document.createElement("span");
+  if(owner){t.textContent="✅ Owner access"}
+  else if(subscribed()){t.textContent="✅ Subscribed until "+new Date(subUntil()).toLocaleDateString()}
+  else if(myReq&&myReq.status==="pending"){t.textContent="⏳ Payment submitted, waiting for approval."}
+  else{t.textContent="Browsing is free. Downloads need the ₹50 monthly subscription."}
+  s.appendChild(t);
+  if(!subscribed()){var b=document.createElement("button");b.textContent="Subscribe ₹50";b.onclick=function(){openPay()};s.appendChild(b)}
+}
+function posterFor(name){var k=(name||"").toLowerCase();for(var i=0;i<eps.length;i++){if((eps[i].anime||"").toLowerCase()===k&&eps[i].posterId)return eps[i].posterId}return null}
+function posterEl(name){var id=posterFor(name),el;if(id){el=document.createElement("img");el.src="/_blob/"+id;el.alt=name}else{el=document.createElement("div");el.className="ph";el.style.background=palette(name||"");el.textContent=(name||"?").charAt(0).toUpperCase()}return el}
+function updateBar(){
+  var raw=$("q").value.trim(),q=raw.toLowerCase();
+  if(!q){selMode=false;sel={}}
+  var vis=q?eps.filter(function(e){return (e.anime||"").toLowerCase().indexOf(q)>-1||("episode "+e.ep).indexOf(q)>-1||String(e.ep)===q}):[];
+  var ok={};vis.forEach(function(e){ok[e.id]=1});
+  Object.keys(sel).forEach(function(k){if(!ok[k])delete sel[k]});
+  var n=Object.keys(sel).length;
+  $("selBtn").style.display=q?"":"none";
+  $("bar").classList.toggle("on",selMode);
+  $("barN").textContent=n+" of "+vis.length+" selected in “"+raw+"”";
+  $("dlSel").disabled=!n;
+  $("selBtn").textContent=selMode?"✕ Cancel":"☑ Select";
+  document.body.classList.toggle("selmode",selMode);
+}
+function render(){updateBar();
+  var q=$("q").value.trim().toLowerCase();
+  var list=eps.filter(function(e){return !q||(e.anime||"").toLowerCase().indexOf(q)>-1||("episode "+e.ep).indexOf(q)>-1||String(e.ep)===q});
+  list.sort(function(a,b){return (a.anime||"").localeCompare(b.anime||"")||(a.ep-b.ep)});
+  var g=$("grid");g.textContent="";
+  var st=$("strip");st.textContent="";
+  if(q){var seen={};list.forEach(function(e){var k=(e.anime||"").toLowerCase();if(seen[k])return;seen[k]=1;var p=document.createElement("div");p.className="poster";p.appendChild(posterEl(e.anime));var n=document.createElement("span");n.textContent=e.anime;p.appendChild(n);st.appendChild(p)})}
+  $("count").textContent=q?(list.length+" result"+(list.length===1?"":"s")+" for “"+$("q").value.trim()+"”"):(eps.length+" episode"+(eps.length===1?"":"s"));
+  if(!list.length){var d=document.createElement("div");d.className="empty";d.style.gridColumn="1/-1";d.textContent=q?"No episodes match your search.":"No episodes uploaded yet.";g.appendChild(d);return}
+  list.forEach(function(e){
+    var c=document.createElement("div");c.className="card";
+    var th=document.createElement("div");th.className="thumb";th.appendChild(posterEl(e.anime));
+    var bd=document.createElement("div");bd.className="body";
+    var h=document.createElement("h3");h.textContent=e.anime;
+    var s=document.createElement("small");s.textContent="Episode "+e.ep+" · Tamil · 1080p · "+mb(e.size||0);
+    var b=document.createElement("button");b.textContent="⬇ Download";b.onclick=function(){download(e,b)};
+    var w=document.createElement("button");w.textContent="▶ Watch";w.onclick=function(){watch(e)};
+    var bt=document.createElement("div");bt.className="btns";bt.appendChild(w);bt.appendChild(b);
+    bd.appendChild(h);bd.appendChild(s);bd.appendChild(bt);c.appendChild(th);c.appendChild(bd);
+    if(selMode){c.classList.add("sel");if(sel[e.id])c.classList.add("on");var ck=document.createElement("div");ck.className="ck";ck.textContent=sel[e.id]?"✓":"";th.style.position="relative";th.appendChild(ck);c.onclick=function(){if(sel[e.id])delete sel[e.id];else sel[e.id]=e;render()}}
+    g.appendChild(c);
+  });
+}
+function startOwner(){
+  var box=$("owner");box.style.display="flex";
+  db.collection("requests").onSnapshot(function(s){
+    box.textContent="";var h=document.createElement("b");h.textContent="Owner: payment requests";box.appendChild(h);
+    var rows=s.docs.filter(function(x){return x.data().status==="pending"});
+    if(!rows.length){var n=document.createElement("small");n.style.color="var(--mut)";n.textContent="No pending payments.";box.appendChild(n)}
+    rows.forEach(function(x){
+      var o=x.data(),r=document.createElement("div");r.style.cssText="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)";
+      var t=document.createElement("span");t.textContent=o.name+" · ₹50 · UTR "+o.txn;
+      var a=document.createElement("button");a.textContent="Approve";a.onclick=function(){db.doc("subs/"+x.id).set({until:Date.now()+30*864e5}).then(function(){return db.doc("requests/"+x.id).update({status:"approved"})})};
+      var j=document.createElement("button");j.className="ghost";j.textContent="Reject";j.onclick=function(){db.doc("requests/"+x.id).update({status:"rejected"})};
+      var bb=document.createElement("span");bb.style.cssText="display:flex;gap:6px";bb.appendChild(a);bb.appendChild(j);r.appendChild(t);r.appendChild(bb);box.appendChild(r);
+    });
+  },function(){});
+}
+function openPay(){$("payMsg").textContent="";$("payMsg").style.color="";$("payM").classList.add("on")}
+function download(e,btn){
+  if(!subscribed()){openPay();return}
+  if(!downloads){alert("Downloads are not available in this view.");return}
+  btn.disabled=true;btn.textContent="Preparing…";
+  fetch("/_blob/"+e.assetId).then(function(r){return r.arrayBuffer()}).then(function(buf){
+    return downloads.save({filename:e.anime.replace(/[^\w\- ]+/g,"")+" - Episode "+e.ep+" (Tamil 1080p).mp4",data:new Uint8Array(buf)});
+  }).catch(function(){}).then(function(){btn.disabled=false;btn.textContent="⬇ Download"});
+}
+function watch(e){var v=$("vid");$("vidT").textContent=e.anime+" · Episode "+e.ep;v.src="/_blob/"+e.assetId;$("vidM").classList.add("on");var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){})}
+$("vidX").onclick=function(){var v=$("vid");v.pause();v.removeAttribute("src");v.load();$("vidM").classList.remove("on")};
+$("payX").onclick=function(){$("payM").classList.remove("on")};
+$("payGo").onclick=function(){
+  var m=$("payMsg"),nm=$("pName").value.trim(),tx=$("pTxn").value.trim();
+  if(!db||!uid){m.textContent="Open this site while signed in to submit a payment.";return}
+  if(!nm||!/^\d{12}$/.test(tx)){m.textContent="Enter your name and the 12-digit UPI transaction ID.";return}
+  db.doc("requests/"+uid).set({name:nm,txn:tx,status:"pending",ts:Date.now()}).then(function(){m.style.color="#9be7a6";m.textContent="Submitted. Downloads unlock once the owner approves.";myReq={status:"pending"};renderStatus()}).catch(function(){m.textContent="Could not submit. Try again."});
+};
+$("upBtn").onclick=function(){
+  $("upMsg").textContent="";
+  $("upM").classList.add("on");
+  if(!assets||!db)$("upMsg").textContent="Only the site owner can upload episodes.";
+};
+$("upX").onclick=function(){$("upM").classList.remove("on")};
+$("upGo").onclick=function(){
+  var m=$("upMsg"),name=$("uName").value.trim(),ep=parseInt($("uEp").value,10),f=$("uFile").files[0];
+  if(!assets||!db){m.textContent="Only the site owner can upload episodes.";return}
+  if(!name||!ep||!f){m.textContent="Enter the anime name, episode number and an MP4 file.";return}
+  if(!/\.mp4$/i.test(f.name)){m.textContent="Please choose an MP4 file.";return}
+  m.textContent="Uploading…";$("upGo").disabled=true;
+  var pf=$("uPoster").files[0];
+  assets.upload(f).then(function(a){
+    return (pf?assets.upload(pf):Promise.resolve(null)).then(function(p){
+      var o={anime:name,ep:ep,assetId:a.id,size:a.sizeBytes||f.size,ts:Date.now()};
+      if(p)o.posterId=p.id;
+      return db.collection("episodes").add(o);
+    });
+  }).then(function(){
+    m.textContent="";$("upM").classList.remove("on");$("uName").value="";$("uEp").value="";$("uFile").value="";$("uPoster").value="";
+  }).catch(function(e){m.textContent=(e&&e.message)||"Upload failed."}).then(function(){$("upGo").disabled=false});
+};
+$("selBtn").onclick=function(){selMode=!selMode;sel={};render()};
+$("allSel").onclick=function(){
+  var q=$("q").value.trim().toLowerCase();
+  var vis=eps.filter(function(e){return !q||(e.anime||"").toLowerCase().indexOf(q)>-1||("episode "+e.ep).indexOf(q)>-1||String(e.ep)===q});
+  var all=vis.length&&vis.every(function(e){return sel[e.id]});
+  if(all){vis.forEach(function(e){delete sel[e.id]})}else{vis.forEach(function(e){sel[e.id]=e})}
+  render();
+};
+$("dlSel").onclick=function(){
+  var items=Object.keys(sel).map(function(k){return sel[k]});
+  if(!items.length)return;
+  if(!subscribed()){openPay();return}
+  if(!downloads){alert("Downloads are not available in this view.");return}
+  var b=$("dlSel"),done=0;b.disabled=true;
+  function nm(e){return e.anime.replace(/[^\w\- ]+/g,"")+" - Episode "+e.ep+" (Tamil 1080p).mp4"}
+  function prog(){b.textContent="Preparing "+done+"/"+items.length+"…"}
+  function fin(){b.textContent="⬇ Download selected";updateBar()}
+  prog();
+  var get=function(e){return fetch("/_blob/"+e.assetId).then(function(r){return r.arrayBuffer()})};
+  if(window.JSZip){
+    var z=new JSZip();
+    items.reduce(function(p,e){return p.then(function(){return get(e).then(function(buf){z.file(nm(e),buf);done++;prog()})})},Promise.resolve())
+    .then(function(){return z.generateAsync({type:"uint8array",compression:"STORE"})})
+    .then(function(data){return downloads.save({filename:"Sanjith Anime - "+items.length+" episodes.zip",data:data})})
+    .catch(function(){}).then(fin);
+  }else{
+    items.reduce(function(p,e){return p.then(function(){return get(e).then(function(buf){return downloads.save({filename:nm(e),data:new Uint8Array(buf)})}).then(function(){done++;prog()})})},Promise.resolve())
+    .catch(function(){}).then(fin);
+  }
+};
+function closeAll(){var v=$("vid");if($("vidM").classList.contains("on")){v.pause();v.removeAttribute("src");v.load()}["vidM","payM","upM"].forEach(function(i){$(i).classList.remove("on")})}
+function goHome(){closeAll();$("q").value="";selMode=false;sel={};render();window.scrollTo(0,0)}
+function goBack(){
+  if(["vidM","payM","upM"].some(function(i){return $(i).classList.contains("on")})){closeAll();return}
+  if(selMode){selMode=false;sel={};render();return}
+  if($("q").value){$("q").value="";render();return}
+  window.scrollTo(0,0);
+}
+$("homeBtn").onclick=goHome;$("backBtn").onclick=goBack;$("logo").onclick=goHome;
+$("q").addEventListener("input",render);
+renderStatus();render();
+claude.use("db").then(function(d){
+  db=d;if(!d)return;
+  claude.use("user").then(function(u){
+    if(!u)return;
+    u.isOwner().then(function(o){owner=!!o;renderStatus();render();if(owner)startOwner()}).catch(function(){});
+    u.id().then(function(id){uid=id;
+      d.doc("subs/"+id).onSnapshot(function(s){mySub=s.exists?(s.data().until||0):0;renderStatus()},function(){});
+      d.doc("requests/"+id).onSnapshot(function(s){myReq=s.exists?s.data():null;renderStatus()},function(){});
+    }).catch(function(){});
+  }).catch(function(){});
+  d.collection("episodes").onSnapshot(function(s){
+    eps=s.docs.map(function(x){var o=x.data();return {id:x.id,anime:o.anime,ep:o.ep,assetId:o.assetId,posterId:o.posterId,size:o.size}});render();
+  },function(){});
+}).catch(function(){});
+claude.use("assets").then(function(a){assets=a}).catch(function(){});
+claude.use("downloads").then(function(d){downloads=d}).catch(function(){});
+})();
+</script>
+</body>
+</html>
